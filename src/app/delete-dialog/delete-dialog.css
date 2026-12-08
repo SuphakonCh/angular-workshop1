@@ -1,0 +1,30 @@
+
+
+.delete-title {
+  background-color: #3a8eee;
+  color: #fff;
+  margin: 0 0 0 0;
+  padding: 0 24px 16px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+button.delete-cancel {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+button.delete-confirm {
+  background-color: #dc2626;
+  color: #fff;
+}
+.delete-message {
+  margin: 24px 0 8px;
+  line-height: 1.5;
+}
+.delete-content {
+  margin: 16px 0 0 0;
+  padding: 0 0 24px 16px;
+}
+

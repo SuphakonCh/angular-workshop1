@@ -1,0 +1,44 @@
+<h2 mat-dialog-title class="dialog-title">กรุณากรอกข้อมูลผู้ใช้งาน</h2>
+<mat-dialog-content>
+  <div class="form-grid">
+
+  <mat-form-field>
+    <mat-label>ชื่อ</mat-label>
+    <input matInput [(ngModel)]="getData.name" />
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>นามสกุล</mat-label>
+    <input matInput [(ngModel)]="getData.lastName" />
+  </mat-form-field>
+
+  <mat-form-field>
+    
+    <mat-label>เพศ</mat-label>
+    <mat-select [(ngModel)]="getData.sex">
+      <mat-option value="ชาย">ชาย</mat-option>
+      <mat-option value="หญิง">หญิง</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field>
+        <mat-label>วันเกิด</mat-label>
+        <input matInput [matDatepicker]="dp" [(ngModel)]="getData.birthDate" 
+        (dateChange)="calculateAge($event.value)" [max]="today" readonly="true"/>
+        <mat-hint>dd/MM/yyyy</mat-hint>
+        <mat-datepicker-toggle matIconSuffix [for]="dp"></mat-datepicker-toggle>
+        <mat-datepicker #dp></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field>
+    <mat-label>อายุ</mat-label>
+    <input matInput type="number" [value]="getData.age" disabled>
+  </mat-form-field>
+
+
+</div>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-button class="cancel-button" (click)="closeDialog()">ยกเลิก</button>
+  <button mat-button class="save-button" (click)="saveDialog()">บันทึก</button>
+</mat-dialog-actions>

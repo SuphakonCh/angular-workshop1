@@ -1,0 +1,56 @@
+<table mat-table [dataSource]="data()" class="mat-shadow-2">
+    <ng-container matColumnDef="no">
+        <th mat-header-cell *matHeaderCellDef> ลำดับ </th>
+        <td mat-cell *matCellDef="let element; let i =index">{{ i + 1 }}
+        </td>
+    </ng-container>
+
+    <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef> รหัสผู้ใช้งาน </th>
+        <td mat-cell *matCellDef="let element">{{ element[1] }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef> ชื่อ-นามสกุล </th>
+        <td mat-cell *matCellDef="let element">{{ element[2]+' '+element[8] }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="birth">
+        <th mat-header-cell *matHeaderCellDef> วันเกิด </th>
+        <td mat-cell *matCellDef="let element">{{ element[3] | date:'dd/MM/yyyy' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="age">
+        <th mat-header-cell *matHeaderCellDef> อายุ </th>
+        <td mat-cell *matCellDef="let element">{{ element[4] }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="sex">
+        <th mat-header-cell *matHeaderCellDef> เพศ </th>
+        <td mat-cell *matCellDef="let element">{{ element[5] }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="writeTime">
+        <th mat-header-cell *matHeaderCellDef> วันที่บันทึก </th>
+        <td mat-cell *matCellDef="let element">{{ element[6] | date:'dd/MM/yyyy' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="writeBy">
+        <th mat-header-cell *matHeaderCellDef> บันทึกโดย </th>
+        <td mat-cell *matCellDef="let element">{{ element[7] }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="action">
+        <th mat-header-cell *matHeaderCellDef><button type="button" class="button" (click)="openDialog('add',null)">เพิ่ม</button>
+        </th>
+        <td mat-cell *matCellDef="let row">
+            <button type="button" class="button" (click)="openDialog('edit', row)">แก้ไข</button>
+            <button type="button" class="button" (click)="openDeleteDialog(row)">ลบ</button>
+        </td>
+    </ng-container>
+
+
+
+    <tr mat-header-row *matHeaderRowDef="columnHeader"></tr>
+    <tr mat-row *matRowDef="let row; columns:columnHeader;"></tr>
+</table>

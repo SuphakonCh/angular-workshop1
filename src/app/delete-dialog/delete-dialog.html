@@ -1,0 +1,10 @@
+<h2 mat-dialog-title class="delete-title">ยืนยันการลบ</h2>
+<mat-dialog-content class="delete-content">
+    
+    <mat-label class="delete-message" >ต้องการลบ {{ data.row[2] }} {{ data.row[8] }} ใช่ไหม?</mat-label>
+    
+</mat-dialog-content> 
+<mat-dialog-actions>
+        <button mat-button class="delete-cancel" (click)="cancelDelete()">ยกเลิก</button>
+        <button mat-button class="delete-confirm" (click)="confirmDelete()">ยืนยัน</button>
+    </mat-dialog-actions>
