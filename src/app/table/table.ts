@@ -1,4 +1,4 @@
-import { Component, inject, signal} from '@angular/core';
+import { Component, inject, signal, computed } from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
 import { MatDialog } from '@angular/material/dialog';
 import { Dialog } from '../dialog/dialog';
@@ -18,7 +18,7 @@ type UserRow = {
   sex: string;
   writeTime: string;
   writeBy: string;
-}; 
+};
 
 @Component({
   imports: [MatTableModule],
@@ -33,31 +33,51 @@ export class Table {
     'sex', 'writeTime', 'writeBy', 'action'];
 
   data = signal<UserRow[]>([]);
-  
+  searchText = signal('');
+
 
   dateAdapter = inject<DateAdapter<Date>>(DateAdapter);
 
   formatDisplayDate(value: Date | string | null): string {
-  if (value === null) {
-    return '';
+    if (value === null) {
+      return '';
+    }
+
+    let date: Date;
+
+    if (typeof value === 'string') {
+      date = new Date(value);
+    } else {
+      date = value;
+    }
+
+    return this.dateAdapter.format(date, {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    });
   }
-
-  let date: Date;
-
-  if (typeof value === 'string') {
-    date = new Date(value);
-  } else {
-    date = value;
-  }
-
-  return this.dateAdapter.format(date, {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-  });
-}
 
   nextUserId = 1;
+
+  filteredRows = computed(() => {
+    const keyword = this.searchText().trim().toLowerCase();
+
+    if (keyword === '') {
+      return this.data();
+    }
+
+    return this.data().filter(row => {
+      const matchesName = row.name.toLowerCase().includes(keyword);
+      const matchesLastName = row.lastName.toLowerCase().includes(keyword);
+      const matchesId = row.id === keyword;
+      const matchesSex = row.sex === keyword;
+      const matchesBirthDate = this.formatDisplayDate(row.birthDate) === keyword;
+      const matchesWriteDate = this.formatDisplayDate(row.writeTime) === keyword;
+
+      return matchesName || matchesLastName || matchesId || matchesSex || matchesBirthDate || matchesWriteDate;
+    });
+  });
 
 
   dialog = inject(MatDialog);
