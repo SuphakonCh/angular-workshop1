@@ -1,15 +1,27 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal} from '@angular/core';
 import { MatTableModule } from '@angular/material/table';
 import { MatDialog } from '@angular/material/dialog';
 import { Dialog } from '../dialog/dialog';
 import { MatDialogRef } from '@angular/material/dialog';
-import { DatePipe } from '@angular/common';
 import { DeleteDialog } from '../delete-dialog/delete-dialog';
 import { test } from 'node:test';
+import { DateAdapter } from '@angular/material/core';
 
+
+
+type UserRow = {
+  id: string;
+  name: string;
+  lastName: string;
+  birthDate: Date | null;
+  age: number | '' | null;
+  sex: string;
+  writeTime: string;
+  writeBy: string;
+}; 
 
 @Component({
-  imports: [MatTableModule, DatePipe],
+  imports: [MatTableModule],
   selector: 'app-table',
   styleUrl: './table.css',
   templateUrl: './table.html',
@@ -20,21 +32,39 @@ export class Table {
   columnHeader: string[] = ['no', 'id', 'name', 'birth', 'age',
     'sex', 'writeTime', 'writeBy', 'action'];
 
-  data = signal<string[][]>([
+  data = signal<UserRow[]>([]);
+  
 
-  ]);
+  dateAdapter = inject<DateAdapter<Date>>(DateAdapter);
 
+  formatDisplayDate(value: Date | string | null): string {
+  if (value === null) {
+    return '';
+  }
+
+  let date: Date;
+
+  if (typeof value === 'string') {
+    date = new Date(value);
+  } else {
+    date = value;
+  }
+
+  return this.dateAdapter.format(date, {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  });
+}
 
   nextUserId = 1;
 
 
   dialog = inject(MatDialog);
-
-
-
-  openDialog(mode: 'add' | 'edit', row: String[] | null): void {
-  console.log(row)
+  openDialog(mode: 'add' | 'edit', row: UserRow | null): void {
+    console.log(row)
     const dialogRef = this.dialog.open(Dialog, {
+      disableClose: true,
       width: '600px',
       data: { mode: mode, row: row },
 
@@ -56,45 +86,32 @@ export class Table {
         return;
       }
 
-      const newRow = [
-        '',
-        String(this.nextUserId),
-        result.name,
-        result.birthDate,
-        result.age,
-        result.sex,
-        saveTime,
-        result.name,
-        result.lastName,
-      ]
-
-      //const testNewRow ={
-      //  no: '',
-      //  id: String(this.nextUserId),
-      //  name: result.name,
-      //  birthDate: result.birthDate,
-      //  age: result.age,
-      //  sex: result.sex,
-      //  writeTime: saveTime,
-      //  writeBy: result.name,
-      //  lastName: result.lastName
-      //};
+      const newRow: UserRow = {
+        id: String(this.nextUserId),
+        name: result.name,
+        birthDate: result.birthDate,
+        age: result.age,
+        sex: result.sex,
+        writeTime: saveTime,
+        writeBy: result.name,
+        lastName: result.lastName
+      };
 
       if (mode === 'edit' && row !== null) {
         this.data.update(rows => {
 
           const updatedRows = rows.map(currentRow => {
 
-            if (currentRow[1] === row[1]) {
-              const editeRow = [...currentRow]
+            if (currentRow.id === row.id) {
+              const editeRow = { ...currentRow }
 
-              editeRow[2] = result.name
-              editeRow[3] = result.birthDate
-              editeRow[4] = result.age
-              editeRow[5] = result.sex
-              editeRow[6] = saveTime
-              editeRow[7] = result.name
-              editeRow[8] = result.lastName
+              editeRow.name = result.name
+              editeRow.birthDate = result.birthDate
+              editeRow.age = result.age
+              editeRow.sex = result.sex
+              editeRow.writeTime = saveTime
+              editeRow.writeBy = result.name
+              editeRow.lastName = result.lastName
               return editeRow
             }
             return currentRow
@@ -114,10 +131,10 @@ export class Table {
 
   }
 
-  openDeleteDialog(row: string[]): void {
+  openDeleteDialog(row: UserRow): void {
     const dialogRef = this.dialog.open(DeleteDialog, {
       width: '420px',
-
+      disableClose: true,
       data: { row: row },
 
     });
@@ -127,11 +144,11 @@ export class Table {
         return;
       }
 
-      const deleteId = row[1];
+      const deleteId = row.id;
 
       this.data.update(rows => {
         const leftRows = rows.filter(currentRow => {
-          const keep = currentRow[1] !== deleteId
+          const keep = currentRow.id !== deleteId
           return keep;
         });
 

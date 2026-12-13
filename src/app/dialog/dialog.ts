@@ -16,20 +16,18 @@ import { MatSelectModule } from '@angular/material/select';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import { MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatDatepickerModule } from '@angular/material/datepicker';
+import {  NgForm } from '@angular/forms';
 
 @Component({
   imports: [FormsModule, MatButtonModule,
     MatFormFieldModule, MatInputModule, MatDialogTitle,
     MatDialogContent, MatDialogActions, MatSelectModule,
-    MatDatepickerModule],
+    MatDatepickerModule,],
 
   selector: 'app-dialog',
   styleUrl: './dialog.css',
   templateUrl: './dialog.html',
-  providers: [
-    provideNativeDateAdapter(),
-    { provide: MAT_DATE_LOCALE, useValue: 'th-TH' },
-  ]
+  providers: []
 })
 export class Dialog {
 
@@ -42,11 +40,11 @@ export class Dialog {
   const row = this.data.row;
 
   if (this.data.mode === 'edit' && row !== undefined) {
-    this.getData.name = row[2]; 
-    this.getData.lastName = row[8];
-    this.getData.birthDate = row[3];
+    this.getData.name = row.name; 
+    this.getData.lastName = row.lastName;
+    this.getData.birthDate = row.birthDate;
     this.calculateAge(this.getData.birthDate);
-    this.getData.sex = row[5];
+    this.getData.sex = row.sex;
   }
 }
   
@@ -76,8 +74,16 @@ export class Dialog {
   closeDialog() {
     this.dialogRef.close();
   }
-  saveDialog() {
-    this.dialogRef.close(this.getData);
+  saveDialog(userForm: NgForm) {
+    const nameBlank = this.getData.name.trim() === '';
+    const lastNameBlank = this.getData.lastName.trim() === '';
+
+  if (userForm.invalid || nameBlank || lastNameBlank) {
+    userForm.form.markAllAsTouched();
+    return;
   }
+
+  this.dialogRef.close(this.getData);
+}
 
 }
