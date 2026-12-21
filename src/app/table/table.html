@@ -1,13 +1,4 @@
-<label>
-  ค้นหา
-  <input
-    type="search"
-    #searchInput
-    (input)="searchText.set(searchInput.value)"
-  />
-</label>
-
-<p>คำค้นตอนนี้: {{ searchText() }}</p>
+<app-search (searchEvent)="receiveSearch($event)"></app-search>
 
 <table mat-table [dataSource]="filteredRows()" class="mat-shadow-2">
     <ng-container matColumnDef="no">

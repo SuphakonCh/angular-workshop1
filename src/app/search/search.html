@@ -1,0 +1,16 @@
+<label>รหัสผู้ใช้งาน</label>
+<input type="text" [(ngModel)]="searchData.id">
+<label>ชื่อ-นามสกุล</label>
+<input type="text" [(ngModel)]="searchData.fullName">
+<button type="button" (click)="search()">ค้นหา</button>
+<button type="button" (click)="clearSearch()">ล้าง</button>
+<mat-form-field>
+  <mat-label>เพศ</mat-label>
+
+  <mat-select [(ngModel)]="searchData.sex">
+    <mat-option value="">ทั้งหมด</mat-option>
+    <mat-option value="ชาย">ชาย</mat-option>
+    <mat-option value="หญิง">หญิง</mat-option>
+  </mat-select>
+
+</mat-form-field>

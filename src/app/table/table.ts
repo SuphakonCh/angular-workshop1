@@ -4,8 +4,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { Dialog } from '../dialog/dialog';
 import { MatDialogRef } from '@angular/material/dialog';
 import { DeleteDialog } from '../delete-dialog/delete-dialog';
-import { test } from 'node:test';
 import { DateAdapter } from '@angular/material/core';
+import { Search } from '../search/search';
 
 
 
@@ -21,7 +21,7 @@ type UserRow = {
 };
 
 @Component({
-  imports: [MatTableModule],
+  imports: [MatTableModule, Search],
   selector: 'app-table',
   styleUrl: './table.css',
   templateUrl: './table.html',
@@ -33,8 +33,13 @@ export class Table {
     'sex', 'writeTime', 'writeBy', 'action'];
 
   data = signal<UserRow[]>([]);
-  searchText = signal('');
+  //ใหม่
+  searchData = signal({
+    fullName: '',//ทดลองส่งชื่อ
+    id: '',
+    sex: '',
 
+  });
 
   dateAdapter = inject<DateAdapter<Date>>(DateAdapter);
 
@@ -60,24 +65,30 @@ export class Table {
 
   nextUserId = 1;
 
+  // ฟิลเตอร์หาข้อมูลใหม่
   filteredRows = computed(() => {
-    const keyword = this.searchText().trim().toLowerCase();
+  const keyword = this.searchData().fullName.trim().toLowerCase();
+  const id = this.searchData().id.trim();
+  const sex = this.searchData().sex;
 
-    if (keyword === '') {
-      return this.data();
-    }
+  return this.data().filter(row => {
+    const fullName = row.name + ' ' + row.lastName;
 
-    return this.data().filter(row => {
-      const matchesName = row.name.toLowerCase().includes(keyword);
-      const matchesLastName = row.lastName.toLowerCase().includes(keyword);
-      const matchesId = row.id === keyword;
-      const matchesSex = row.sex === keyword;
-      const matchesBirthDate = this.formatDisplayDate(row.birthDate) === keyword;
-      const matchesWriteDate = this.formatDisplayDate(row.writeTime) === keyword;
+    const matchesName = keyword === '' || fullName.toLowerCase().includes(keyword);
 
-      return matchesName || matchesLastName || matchesId || matchesSex || matchesBirthDate || matchesWriteDate;
-    });
+    const matchesId = id === '' || row.id === id;
+
+    const matchesSex = sex === '' || row.sex === sex;
+
+    return matchesName && matchesId && matchesSex;
   });
+});
+
+  //รับข้อมูลค้นหาใหม่
+  receiveSearch(result: { fullName: string;id: string ;sex: string }) {
+    console.log(result);
+  this.searchData.set({ ...result });
+}
 
 
   dialog = inject(MatDialog);
