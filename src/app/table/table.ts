@@ -38,6 +38,10 @@ export class Table {
     fullName: '',//ทดลองส่งชื่อ
     id: '',
     sex: '',
+    age: null as number | null,
+    birthDate: null as Date | null,
+    writeDate: null as Date | null,
+    writeBy: '',
 
   });
 
@@ -67,28 +71,40 @@ export class Table {
 
   // ฟิลเตอร์หาข้อมูลใหม่
   filteredRows = computed(() => {
-  const keyword = this.searchData().fullName.trim().toLowerCase();
-  const id = this.searchData().id.trim();
-  const sex = this.searchData().sex;
+    const keyword = this.searchData().fullName.trim().toLowerCase();
+    const id = this.searchData().id.trim();
+    const sex = this.searchData().sex;
+    const age = this.searchData().age;
+    const writeBy = this.searchData().writeBy.trim().toLowerCase();
+    const birthDate = this.searchData().birthDate;
+    const writeDate = this.searchData().writeDate;
 
-  return this.data().filter(row => {
-    const fullName = row.name + ' ' + row.lastName;
+    return this.data().filter(row => {
+      const fullName = row.name + ' ' + row.lastName;
+      const matchesName = keyword === '' || fullName.toLowerCase().includes(keyword);
+      const matchesId = id === '' || row.id === id;
+      const matchesSex = sex === '' || row.sex === sex;
+      const matchesAge = age === null || row.age === age;
+      const matchesWriteDate = writeDate === null || this.formatDisplayDate(row.writeTime) === this.formatDisplayDate(writeDate); const matchesBirthDate = birthDate === null || this.formatDisplayDate(row.birthDate) === this.formatDisplayDate(birthDate);
+      const matchesWriteBy = writeBy === '' || row.writeBy.toLowerCase().includes(writeBy);
 
-    const matchesName = keyword === '' || fullName.toLowerCase().includes(keyword);
-
-    const matchesId = id === '' || row.id === id;
-
-    const matchesSex = sex === '' || row.sex === sex;
-
-    return matchesName && matchesId && matchesSex;
+      return matchesName && matchesId && matchesSex && matchesAge && matchesBirthDate && matchesWriteDate && matchesWriteBy;
+    });
   });
-});
 
   //รับข้อมูลค้นหาใหม่
-  receiveSearch(result: { fullName: string;id: string ;sex: string }) {
+  receiveSearch(result: {
+    fullName: string;
+    id: string;
+    sex: string;
+    age: number | null;
+    birthDate: Date | null;
+    writeDate: Date | null;
+    writeBy: string;
+  }) {
     console.log(result);
-  this.searchData.set({ ...result });
-}
+    this.searchData.set({ ...result });
+  }
 
 
   dialog = inject(MatDialog);

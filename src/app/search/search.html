@@ -1,16 +1,63 @@
-<label>รหัสผู้ใช้งาน</label>
-<input type="text" [(ngModel)]="searchData.id">
-<label>ชื่อ-นามสกุล</label>
-<input type="text" [(ngModel)]="searchData.fullName">
-<button type="button" (click)="search()">ค้นหา</button>
-<button type="button" (click)="clearSearch()">ล้าง</button>
-<mat-form-field>
-  <mat-label>เพศ</mat-label>
+<!-- <label>รหัสผู้ใช้งาน</label>
+<input type="text" [(ngModel)]="searchData.id"> -->
+<!-- <label>ชื่อ-นามสกุล</label>
+<input type="text" [(ngModel)]="searchData.fullName"> -->
+<!-- <button type="button" (click)="search()">ค้นหา</button>
+<button type="button" (click)="clearSearch()">ล้าง</button> -->
 
-  <mat-select [(ngModel)]="searchData.sex">
-    <mat-option value="">ทั้งหมด</mat-option>
-    <mat-option value="ชาย">ชาย</mat-option>
-    <mat-option value="หญิง">หญิง</mat-option>
-  </mat-select>
+<mat-dialog-content>
 
+  <mat-form-field appearance="outline">
+    <mat-label>รหัสผู้ใช้งาน</mat-label>
+    <input matInput name="id" [(ngModel)]="searchData.id" pattern=".*\S.*" />
+  </mat-form-field>
+
+
+
+  <mat-form-field appearance="outline">
+    <mat-label>ชื่อ-นามสกุล</mat-label>
+    <input matInput name="fullName" [(ngModel)]="searchData.fullName" pattern=".*\S.*" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>เพศ</mat-label>
+    <mat-select [(ngModel)]="searchData.sex">
+      <mat-option value="">ทั้งหมด</mat-option>
+      <mat-option value="ชาย">ชาย</mat-option>
+      <mat-option value="หญิง">หญิง</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>อายุ</mat-label>
+    <input matInput name="age" type="number" [(ngModel)]="searchData.age">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+  <mat-label>วันเกิด</mat-label>
+  <input matInput name="birthDate" [matDatepicker]="birthPicker" [(ngModel)]="searchData.birthDate" readonly>
+  <mat-datepicker-toggle matIconSuffix [for]="birthPicker">
+  </mat-datepicker-toggle>
+  <mat-datepicker #birthPicker></mat-datepicker>
 </mat-form-field>
+
+<mat-form-field appearance="outline">
+  <mat-label>วันที่บันทึก</mat-label>
+  <input matInput name="writeDate" [matDatepicker]="writePicker" [(ngModel)]="searchData.writeDate" readonly>
+  <mat-datepicker-toggle matIconSuffix [for]="writePicker">
+  </mat-datepicker-toggle>
+
+  <mat-datepicker #writePicker></mat-datepicker>
+</mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>บันทึกโดย</mat-label>
+    <input matInput name="writeBy" [(ngModel)]="searchData.writeBy" />
+  </mat-form-field>
+
+
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button mat-button (click)="search()">ค้นหา</button>
+  <button mat-button (click)="clearSearch()">ล้าง</button>
+</mat-dialog-actions>

@@ -3,19 +3,19 @@
   <form #userForm="ngForm">
     <div class="form-grid">
 
-      <mat-form-field>
+      <mat-form-field appearance="outline">
         <mat-label>ชื่อ</mat-label>
         <input matInput name="name" [(ngModel)]="getData.name" required pattern=".*\S.*" />
         <mat-error>กรุณากรอกชื่อ</mat-error>
       </mat-form-field>
 
-      <mat-form-field>
+      <mat-form-field appearance="outline">
         <mat-label>นามสกุล</mat-label>
         <input matInput name="lastName" [(ngModel)]="getData.lastName" required pattern=".*\S.*" />
         <mat-error>กรุณากรอกนามสกุล</mat-error>
       </mat-form-field>
 
-      <mat-form-field>
+      <mat-form-field appearance="outline">
 
         <mat-label>เพศ</mat-label>
         <mat-select name="sex" [(ngModel)]="getData.sex" required>
@@ -25,7 +25,7 @@
         <mat-error>กรุณาระบุเพศ</mat-error>
       </mat-form-field>
 
-      <mat-form-field>
+      <mat-form-field appearance="outline">
         <mat-label>วันเกิด</mat-label>
         <input matInput name="birthDate" [matDatepicker]="dp" [(ngModel)]="getData.birthDate"
           (dateChange)="calculateAge($event.value)" [max]="today" readonly="true" required>
@@ -35,7 +35,7 @@
         <mat-datepicker #dp></mat-datepicker>
       </mat-form-field>
 
-      <mat-form-field>
+      <mat-form-field appearance="outline">
         <mat-label>อายุ</mat-label>
         <input matInput type="number" [value]="getData.age" disabled>
       </mat-form-field>
